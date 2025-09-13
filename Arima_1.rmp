@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="11.1.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="11.1.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="retrieve" compatibility="11.1.001" expanded="true" height="68" name="Retrieve" width="90" x="45" y="34">
+        <parameter key="repository_entry" value="//Local Repository/data/DJ_index"/>
+      </operator>
+      <operator activated="true" class="blending:rename" compatibility="11.1.001" expanded="true" height="82" name="Rename" width="90" x="45" y="136">
+        <list key="rename attributes">
+          <parameter key="B" value="Data"/>
+        </list>
+        <parameter key="from_attribute" value=""/>
+        <parameter key="to_attribute" value=""/>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="11.1.001" expanded="true" height="124" name="Multiply" width="90" x="45" y="238"/>
+      <operator activated="true" class="time_series:evaluation_function" compatibility="10.3.001" expanded="true" height="82" name="Ori_PACF" width="90" x="581" y="136">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="Data"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="numeric"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="real"/>
+        <parameter key="block_type" value="value_series"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_series_end"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="function" value="partial autocorrelation function"/>
+        <parameter key="maximum_lag" value="23"/>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="11.1.001" expanded="true" height="103" name="Filter Examples (5)" width="90" x="581" y="238">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="custom_filters"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Data_PACF.ne.1"/>
+        </list>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="blending:generate_id" compatibility="11.1.001" expanded="true" height="82" name="Ori_PACF_FINAL" width="90" x="581" y="340">
+        <parameter key="create_nominal_ids" value="false"/>
+        <parameter key="offset" value="0"/>
+      </operator>
+      <operator activated="true" class="time_series:differentiation" compatibility="10.3.001" expanded="true" height="68" name="Differentiate" width="90" x="45" y="391">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="Data"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="numeric"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="real"/>
+        <parameter key="block_type" value="value_series"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_series_end"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="overwrite_attributes" value="false"/>
+        <parameter key="new_attributes_postfix" value="_differentiated"/>
+        <parameter key="lag" value="1"/>
+        <parameter key="differentiation_method" value="subtraction"/>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="11.1.001" expanded="true" height="103" name="Filter Examples" width="90" x="45" y="493">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="custom_filters"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Data_differentiated.is_not_missing."/>
+        </list>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="11.1.001" expanded="true" height="103" name="Multiply (2)" width="90" x="179" y="34"/>
+      <operator activated="true" class="time_series:evaluation_function" compatibility="10.3.001" expanded="true" height="82" name="Dif ACF" width="90" x="179" y="136">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="Data_differentiated"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="numeric"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="real"/>
+        <parameter key="block_type" value="value_series"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_series_end"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="function" value="autocorrelation function"/>
+        <parameter key="maximum_lag" value="23"/>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="11.1.001" expanded="true" height="103" name="Filter Examples (2)" width="90" x="179" y="238">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="custom_filters"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Data_differentiated_ACF.ne.1"/>
+        </list>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="blending:generate_id" compatibility="11.1.001" expanded="true" height="82" name="DIF_ACF_FINAL" width="90" x="179" y="340">
+        <parameter key="create_nominal_ids" value="false"/>
+        <parameter key="offset" value="0"/>
+      </operator>
+      <operator activated="true" class="time_series:evaluation_function" compatibility="10.3.001" expanded="true" height="82" name="Dif PACF" width="90" x="313" y="136">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="Data_differentiated"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="numeric"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="real"/>
+        <parameter key="block_type" value="value_series"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_series_end"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="function" value="partial autocorrelation function"/>
+        <parameter key="maximum_lag" value="23"/>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="11.1.001" expanded="true" height="103" name="Filter Examples (3)" width="90" x="313" y="238">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="custom_filters"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Data_differentiated_PACF.ne.1"/>
+        </list>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="blending:generate_id" compatibility="11.1.001" expanded="true" height="82" name="DIF_PACF_FINAL" width="90" x="313" y="340">
+        <parameter key="create_nominal_ids" value="false"/>
+        <parameter key="offset" value="0"/>
+      </operator>
+      <operator activated="true" class="time_series:evaluation_function" compatibility="10.3.001" expanded="true" height="82" name="Ori_ACF" width="90" x="447" y="136">
+        <parameter key="attribute_filter_type" value="single"/>
+        <parameter key="attribute" value="Data"/>
+        <parameter key="attributes" value=""/>
+        <parameter key="use_except_expression" value="false"/>
+        <parameter key="value_type" value="numeric"/>
+        <parameter key="use_value_type_exception" value="false"/>
+        <parameter key="except_value_type" value="real"/>
+        <parameter key="block_type" value="value_series"/>
+        <parameter key="use_block_type_exception" value="false"/>
+        <parameter key="except_block_type" value="value_series_end"/>
+        <parameter key="invert_selection" value="false"/>
+        <parameter key="include_special_attributes" value="false"/>
+        <parameter key="function" value="autocorrelation function"/>
+        <parameter key="maximum_lag" value="23"/>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="11.1.001" expanded="true" height="103" name="Filter Examples (4)" width="90" x="447" y="238">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="custom_filters"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Data_ACF.ne.1"/>
+        </list>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="blending:generate_id" compatibility="11.1.001" expanded="true" height="82" name="Ori_ACF_FINAL (2)" width="90" x="447" y="340">
+        <parameter key="create_nominal_ids" value="false"/>
+        <parameter key="offset" value="0"/>
+      </operator>
+      <connect from_op="Retrieve" from_port="output" to_op="Rename" to_port="example set input"/>
+      <connect from_op="Rename" from_port="example set output" to_op="Multiply" to_port="input"/>
+      <connect from_op="Multiply" from_port="output 1" to_op="Differentiate" to_port="example set"/>
+      <connect from_op="Multiply" from_port="output 2" to_op="Ori_ACF" to_port="example set"/>
+      <connect from_op="Multiply" from_port="output 3" to_op="Ori_PACF" to_port="example set"/>
+      <connect from_op="Ori_PACF" from_port="evaluated function" to_op="Filter Examples (5)" to_port="example set input"/>
+      <connect from_op="Filter Examples (5)" from_port="example set output" to_op="Ori_PACF_FINAL" to_port="example set input"/>
+      <connect from_op="Ori_PACF_FINAL" from_port="example set output" to_port="result 3"/>
+      <connect from_op="Differentiate" from_port="example set" to_op="Filter Examples" to_port="example set input"/>
+      <connect from_op="Filter Examples" from_port="example set output" to_op="Multiply (2)" to_port="input"/>
+      <connect from_op="Multiply (2)" from_port="output 1" to_op="Dif ACF" to_port="example set"/>
+      <connect from_op="Multiply (2)" from_port="output 2" to_op="Dif PACF" to_port="example set"/>
+      <connect from_op="Dif ACF" from_port="evaluated function" to_op="Filter Examples (2)" to_port="example set input"/>
+      <connect from_op="Filter Examples (2)" from_port="example set output" to_op="DIF_ACF_FINAL" to_port="example set input"/>
+      <connect from_op="DIF_ACF_FINAL" from_port="example set output" to_port="result 1"/>
+      <connect from_op="Dif PACF" from_port="evaluated function" to_op="Filter Examples (3)" to_port="example set input"/>
+      <connect from_op="Filter Examples (3)" from_port="example set output" to_op="DIF_PACF_FINAL" to_port="example set input"/>
+      <connect from_op="DIF_PACF_FINAL" from_port="example set output" to_port="result 4"/>
+      <connect from_op="Ori_ACF" from_port="evaluated function" to_op="Filter Examples (4)" to_port="example set input"/>
+      <connect from_op="Filter Examples (4)" from_port="example set output" to_op="Ori_ACF_FINAL (2)" to_port="example set input"/>
+      <connect from_op="Ori_ACF_FINAL (2)" from_port="example set output" to_port="result 2"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+      <portSpacing port="sink_result 3" spacing="0"/>
+      <portSpacing port="sink_result 4" spacing="0"/>
+      <portSpacing port="sink_result 5" spacing="0"/>
+    </process>
+  </operator>
+</process>
